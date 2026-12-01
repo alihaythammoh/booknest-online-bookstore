@@ -67,19 +67,67 @@ nav {
   margin-top: 35px;
 }
 
-nav a {
-  display: inline-block;
+/* Buttons */
+button {
   background-color: #244b38;
   color: white;
-  text-decoration: none;
+  border: none;
   padding: 13px 24px;
   border-radius: 7px;
   font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
   transition: background-color 0.2s;
 }
 
-nav a:hover {
+button:hover {
   background-color: #37684d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Login and registration forms */
+section {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+section form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 30px 0 20px;
+}
+
+section input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5ddd5;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+
+section input:focus {
+  border-color: #37684d;
+  box-shadow: 0 0 0 2px rgba(55, 104, 77, 0.12);
+}
+
+section form button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+section p {
+  font-size: 15px;
+}
+
+section p button {
+  padding: 8px 12px;
+  margin-left: 5px;
 }
 
 @media (max-width: 600px) {

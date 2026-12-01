@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const connectDB = require("./db");
 const authRoutes = require("./routes/authRoutes");
 const bookRoutes = require("./routes/bookRoutes");
 
@@ -22,7 +23,13 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`BookNest backend running on port ${PORT}`);
-});
+// Connect to MongoDB and start server
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`BookNest backend running on port ${PORT}`);
+  });
+};
+
+startServer();

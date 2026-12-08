@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import ShoppingCart from './ShoppingCart'
+import BookReviews from './BookReviews'
 
 function App() {
   const [page, setPage] = useState('home')
@@ -12,6 +13,7 @@ function App() {
   const [loading, setLoading] = useState(false)
 
   const [books, setBooks] = useState([])
+  const [selectedBook, setSelectedBook] = useState(null)
   const [cartItems, setCartItems] = useState([])
 
   const token = sessionStorage.getItem('token')
@@ -231,10 +233,18 @@ function App() {
                   >
                     Add to Cart
                   </button>
+                  <button onClick={() => { setSelectedBook(book); setPage('reviews') }}>
+                    Reviews &amp; Ratings
+                  </button>
                 </div>
               ))
             )}
           </section>
+        )}
+
+        {page === 'reviews' && selectedBook && (
+          <BookReviews key={selectedBook._id} book={selectedBook} token={token}
+            onBack={() => setPage('books')} onLogin={() => openPage('login')} />
         )}
 
         {page === 'cart' && (

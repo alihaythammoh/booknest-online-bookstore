@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import ShoppingCart from './ShoppingCart'
 import BookReviews from './BookReviews'
+import BookManagement from './BookManagement.jsx'
 
 function App() {
   const [page, setPage] = useState('home')
@@ -307,6 +308,7 @@ function App() {
           </section>
         )}
       </main>
+      {page === 'home' && <BookManagement />}
     </div>
   )
 }

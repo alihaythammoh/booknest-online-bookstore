@@ -140,3 +140,75 @@ section p button {
     padding: 30px 18px;
   }
 }
+
+/* Book Management */
+
+.book-management {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 30px;
+}
+
+.book-management h1,
+.book-management h2 {
+  color: #244b38;
+}
+
+.book-form-section,
+.book-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.book-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.book-management input,
+.book-management textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+}
+
+.book-management textarea {
+  min-height: 100px;
+}
+
+.book-management button {
+  background: #244b38;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.book-management button:hover {
+  background: #37684d;
+}
+
+.success-message {
+  color: green;
+}
+
+.error-message {
+  color: red;
+}
+
+.book-card {
+  border-left: 5px solid #244b38;
+}
+
+@media (max-width: 600px) {
+  .book-management {
+    padding: 15px;
+  }
+}
